@@ -14,7 +14,7 @@ import { useRequest, useStoredState } from './utils/hooks.js'
 import { changeQuantity, readCart } from './utils/shop.js'
 
 export default function App() {
-  const [cart, setCart] = useStoredState('parket-cart-v1', {}, readCart)
+  const [cart, setCart] = useStoredState('parket-cart-v2', {}, readCart)
   const [dark, setDark] = useStoredState('parket-dark-v1', false, value => value === true)
   const [notice, setNotice] = useState(null)
   const request = useRequest(getProducts, 'catalog')

@@ -22,6 +22,9 @@ export default function ProductPage({ cart, onAdd, onPurchase }) {
         <p className={product.available ? 'stock' : 'no-stock'}>{product.available ? 'В наличии' : 'Нет в наличии'}</p>
         <p>{product.description}</p><p className="feature">{product.feature}</p>
         <strong className="detail-price">{rub(product.price)}</strong>
+        <p className="product-source">Цена и наличие демонстрационные. <a href={product.source} target="_blank" rel="noreferrer">Карточка производителя</a>
+          {product.photoSource && <> · <a href={product.photoSource} target="_blank" rel="noreferrer">Источник фото</a></>}
+        </p>
         <div className="button-row">
           <button type="button" className="btn primary" disabled={!product.available}
             onClick={() => onPurchase(product)}>Приобрести</button>

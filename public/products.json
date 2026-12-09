@@ -1,8 +1,75 @@
 [
-  {"id":"1","name":"Мяч Court 7","category":"Мячи","price":3490,"feature":"Размер 7 · зал и улица","available":true,"tone":"sand","image":"court","summary":"Цепкое покрытие и глубокие каналы для контроля мяча.","description":"Универсальный мяч для тренировок в зале и на открытой площадке. Фактурная поверхность помогает удерживать мяч при ведении, а глубокие каналы дают уверенный хват при броске."},
-  {"id":"2","name":"Кроссовки Zone High","category":"Обувь","price":8990,"feature":"EU 42 · высокий профиль","available":true,"tone":"sage","image":"zone","summary":"Высокий профиль, мягкая посадка и цепкая подошва.","description":"Высокие баскетбольные кроссовки для игры в зале. Текстильный верх пропускает воздух, мягкий воротник облегает щиколотку, а резиновая подошва рассчитана на резкие смены направления."},
-  {"id":"3","name":"Джерси Fastbreak","category":"Форма и аксессуары","price":2590,"feature":"Размер M · сетчатый полиэстер","available":true,"tone":"cream","image":"jersey","summary":"Лёгкая игровая майка свободного кроя.","description":"Джерси для тренировок и любительских матчей. Сетчатая ткань быстро сохнет. Свободный крой позволяет надевать майку поверх футболки для разминки."},
-  {"id":"4","name":"Мяч Asphalt 6","category":"Мячи","price":2790,"feature":"Размер 6 · открытая площадка","available":true,"tone":"ash","image":"asphalt","summary":"Износостойкое покрытие для уличных тренировок.","description":"Мяч для асфальта и прорезиненных площадок. Матовая поверхность с яркими каналами упрощает контроль вращения во время бросков."},
-  {"id":"5","name":"Кроссовки Pivot Low","category":"Обувь","price":7490,"feature":"EU 41 · низкий профиль","available":false,"tone":"clay","image":"pivot","summary":"Лёгкие кроссовки для быстрых перемещений.","description":"Низкий профиль оставляет голеностоп подвижным. Широкая подошва помогает сохранять устойчивость при остановках и разворотах."},
-  {"id":"6","name":"Рюкзак Courtside","category":"Форма и аксессуары","price":4590,"feature":"28 л · отделение для обуви","available":true,"tone":"sage","image":"backpack","summary":"Карман для обуви и место для мяча и формы.","description":"Рюкзак для дороги на тренировку. Основное отделение вмещает мяч и комплект формы, нижний карман позволяет держать обувь отдельно."}
+  {
+    "id": "1",
+    "name": "Wilson NBA Forge Plus",
+    "category": "Мячи",
+    "price": 3490,
+    "feature": "Размер 7 · зал и улица",
+    "available": true,
+    "image": "wilson",
+    "summary": "Мяч с композитным покрытием для зала и открытой площадки.",
+    "description": "Размер 7, окружность 29,5 дюйма. У модели композитное покрытие и широкие каналы между панелями для уверенного хвата.",
+    "source": "https://mas.wilson.com/products/wilson-nba-forge-plus-indoor-outdoor-basketball-size-7---wz2016801xb7"
+  },
+  {
+    "id": "2",
+    "name": "Nike Precision 7",
+    "category": "Обувь",
+    "price": 8990,
+    "feature": "HJ9153-600 · низкий профиль",
+    "available": true,
+    "image": "precision",
+    "summary": "Баскетбольные кроссовки с подошвой в ёлочку.",
+    "description": "Модель с низким верхом и мягкой пеной вокруг щиколотки. Резиновая подошва с рисунком «ёлочка» рассчитана на смену направления.",
+    "source": "https://www.nike.com/mx/t/tenis-de-b%C3%A1squetbol-precision-7-RBrx2pND"
+  },
+  {
+    "id": "3",
+    "name": "Nike Dri-FIT DNA",
+    "category": "Форма и аксессуары",
+    "price": 2590,
+    "feature": "FB7046-010 · баскетбольная майка",
+    "available": true,
+    "image": "jersey",
+    "summary": "Игровая майка свободного кроя с технологией Dri-FIT.",
+    "description": "Баскетбольная майка для матчей и тренировок. Технология Dri-FIT отводит влагу, а свободный крой оставляет место для движений.",
+    "source": "https://www.nike.ae/en/dri-fit-dna-mens-basketball-jersey/NKFB7046-010.html"
+  },
+  {
+    "id": "4",
+    "name": "Spalding Street Phantom",
+    "category": "Мячи",
+    "price": 2790,
+    "feature": "Размер 7 · уличная площадка",
+    "available": true,
+    "image": "spalding",
+    "summary": "Резиновый мяч для асфальта и бетона.",
+    "description": "Уличная модель размером 7 с резиновым покрытием Soft Grip. Глубокие каналы помогают зафиксировать пальцы перед броском.",
+    "source": "https://www.spalding.com/p/SPA0120",
+    "photoSource": "https://alfadeportes.cl/products/bal-on-basketball-spalding-street-phantom"
+  },
+  {
+    "id": "5",
+    "name": "Nike G.T. Cut Academy",
+    "category": "Обувь",
+    "price": 7490,
+    "feature": "FB2599-004 · Zoom Air",
+    "available": false,
+    "image": "academy",
+    "summary": "Низкие игровые кроссовки с Zoom Air в передней части.",
+    "description": "Модель для быстрых стартов и остановок. В переднюю часть подошвы встроен блок Zoom Air, а резиновый протектор выполнен рисунком «ёлочка».",
+    "source": "https://www.nike.ae/en/g.t.-cut-academy-basketball-shoes/NKFB2599-004.html"
+  },
+  {
+    "id": "6",
+    "name": "Nike Hoops Elite 32 л",
+    "category": "Форма и аксессуары",
+    "price": 4590,
+    "feature": "DX9786-100 · объём 32 л",
+    "available": true,
+    "image": "backpack",
+    "summary": "Баскетбольный рюкзак с карманами для экипировки.",
+    "description": "В основном отделении помещается форма, внешние карманы подходят для бутылки и мелочей. Мягкие лямки регулируются по длине.",
+    "source": "https://www.nike.ae/en/hoops-elite-backpack-32l/NKDX9786-100.html"
+  }
 ]

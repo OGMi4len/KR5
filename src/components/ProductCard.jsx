@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom'
 import { MAX_QUANTITY, rub } from '../utils/shop.js'
 import Icon from './Icon.jsx'
+import useReveal from '../utils/useReveal.js'
 
 export function ProductImage({ product, lazy = true }) {
-  return <div className={`product-photo ${product.tone}`}>
+  return <div className="product-photo">
     <img src={`/photos/${product.image}.jpg`} alt={product.name} loading={lazy ? 'lazy' : 'eager'} />
   </div>
 }
 
 export default function ProductCard({ product, quantity, onAdd, onPurchase }) {
   const full = quantity >= MAX_QUANTITY
-  return <article className="product-card">
+  const reveal = useReveal()
+  return <article ref={reveal} className="product-card">
     <Link className="photo-link" to={`/catalog/${product.id}`} aria-label={`Подробнее: ${product.name}`}>
       <ProductImage product={product} />
     </Link>

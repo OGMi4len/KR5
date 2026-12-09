@@ -20,7 +20,7 @@ export default function CatalogPage({ request, cart, onAdd, onPurchase }) {
   }
 
   return <section className="shell page">
-    <h1>Каталог</h1><p className="intro">Подбери экипировку для своей игры.</p>
+    <h1>Каталог</h1><p className="intro">Мячи, обувь и форма. Цены и наличие указаны для демонстрации.</p>
     <DataStatus request={request} />
     {request.data && <>
       <CatalogControls filters={filters} categories={categories} change={change} />

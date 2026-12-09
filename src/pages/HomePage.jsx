@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ProductList from '../components/ProductList.jsx'
 import { DataStatus } from '../components/Status.jsx'
 import { rub } from '../utils/shop.js'
+import useReveal from '../utils/useReveal.js'
 
 const guides = [
   ['Мячи', 'Для паркета и улицы', 'Для открытой площадки бери мяч с износостойким резиновым покрытием. Для зала подойдёт композитная кожа.'],
@@ -33,22 +34,23 @@ function KitCalculator({ products, onPurchase }) {
 }
 
 export default function HomePage({ request, cart, onAdd, onPurchase, onInquiry }) {
+  const guideReveal = useReveal()
+  const kitReveal = useReveal()
   return <>
     <section className="hero shell">
       <div className="hero-copy">
         <p className="eyebrow">Баскетбольная экипировка</p>
-        <h1>Твой выход.<br /><em>Твоя игра.</em></h1>
-        <p className="hero-description">Мячи, кроссовки и форма для тех, кто играет в зале, на улице или во дворе.</p>
+        <h1>Экипировка<br />для <em>баскетбола.</em></h1>
+        <p className="hero-description">Мячи Wilson и Spalding, кроссовки Nike и экипировка для зала и улицы.</p>
         <div className="button-row">
           <Link className="btn primary" to="/catalog">Смотреть каталог</Link>
           <button className="btn secondary" type="button" onClick={onInquiry}>Оставить заявку</button>
         </div>
-        <div className="hero-facts"><span><strong>3</strong> категории экипировки</span><span>Зал и улица</span></div>
       </div>
       <div className="hero-photo">
         <img src="/photos/hero.jpg" alt="Баскетбольный мяч на площадке" fetchPriority="high" />
         <div className="portrait-note"><img src="/ball.svg" alt="" width="34" height="34" />
-          <div><strong>Под любую площадку</strong><span>От первой тренировки до матча</span></div>
+          <div><strong>На открытой площадке</strong><span>Фото: <a href="https://unsplash.com/photos/a-basketball-sitting-on-the-ground-in-front-of-a-basketball-hoop-LkstczTjOrE" target="_blank" rel="noreferrer">Aedrian Salazar</a></span></div>
         </div>
       </div>
     </section>
@@ -64,12 +66,12 @@ export default function HomePage({ request, cart, onAdd, onPurchase, onInquiry }
     </section>
     <section id="guide" className="guide-band"><div className="shell">
       <p className="eyebrow">Памятка игроку</p><h2>Как выбрать экипировку</h2>
-      <div className="guide-grid">{guides.map(([category, title, copy]) => <article key={category}>
+      <div className="guide-grid" ref={guideReveal}>{guides.map(([category, title, copy]) => <article key={category}>
         <p className="eyebrow">{category}</p><h3>{title}</h3><p>{copy}</p>
         <Link to={{ pathname: '/catalog', search: new URLSearchParams({ category }).toString() }}>К товарам</Link>
       </article>)}</div>
     </div></section>
-    <section className="shell home-section kit-section">
+    <section className="shell home-section kit-section" ref={kitReveal}>
       <div className="editorial-split">
         <div><p className="eyebrow">Калькулятор</p><h2>Сколько стоит комплект?</h2>
           <p>Выбери товар и количество. Для команды можно сразу указать несколько штук.</p></div>

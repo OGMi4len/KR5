@@ -8,11 +8,12 @@ import { getProductById, getProducts } from '../src/api/productsApi.js'
 const data = JSON.parse(await readFile(new URL('../public/products.json', import.meta.url), 'utf8'))
 
 test('каталог сочетает поиск, категорию и сортировку без изменения исходных данных', () => {
-  const criteria = { query: ' МЯЧ ', category: 'Мячи', sort: 'asc' }
-  assert.deepEqual(selectProducts(data, criteria).map(item => item.id), ['4', '1'])
-  assert.deepEqual(selectProducts(data, { ...criteria, sort: 'desc' }).map(item => item.id), ['1', '4'])
+  const criteria = { query: ' WILSON ', category: 'Мячи', sort: 'asc' }
+  assert.deepEqual(selectProducts(data, criteria).map(item => item.id), ['1'])
+  assert.deepEqual(selectProducts(data, { ...criteria, query: '' }).map(item => item.id), ['4', '1'])
+  assert.deepEqual(selectProducts(data, { ...criteria, query: '', sort: 'desc' }).map(item => item.id), ['1', '4'])
   assert.deepEqual(selectProducts(data, { ...criteria, category: 'Обувь' }), [])
-  assert.equal(selectProducts(data, { sort: 'name' })[0].name, 'Джерси Fastbreak')
+  assert.equal(selectProducts(data, { sort: 'name' })[0].name, 'Nike Dri-FIT DNA')
   assert.equal(data[0].id, '1')
 })
 
@@ -55,7 +56,7 @@ test('API читает JSON, передаёт сигнал и различает
     return Response.json(data)
   })
   assert.deepEqual(await getProducts(signal), data)
-  assert.equal((await getProductById(1, signal)).name, 'Мяч Court 7')
+  assert.equal((await getProductById(1, signal)).name, 'Wilson NBA Forge Plus')
   assert.equal(await getProductById('999', signal), null)
 })
 
