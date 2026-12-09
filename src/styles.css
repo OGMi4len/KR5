@@ -28,7 +28,7 @@
   --danger: #ffaf9e;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 290px; }
+body { margin: 0; min-width: 0; }
 #root { display: flex; flex-direction: column; min-height: 100dvh; }
 main { flex: 1; }
 main:focus { outline: none; }
@@ -82,14 +82,14 @@ p { color: var(--muted); }
 .section-title h2 { font-size: clamp(1.7rem, 3.2vw, 2.85rem); }
 .section-title a { font-weight: 700; white-space: nowrap; }
 .category-grid, .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.sand { background: #e4c4a3; }
-.sage { background: #b6c3af; }
-.cream { background: #e9d8a2; }
-.ash { background: #b8b6af; }
-.clay { background: #c78d75; }
+.sand { --tone: #e4c4a3; background: var(--tone); }
+.sage { --tone: #b6c3af; background: var(--tone); }
+.cream { --tone: #e9d8a2; background: var(--tone); }
+.ash { --tone: #b8b6af; background: var(--tone); }
+.clay { --tone: #c78d75; background: var(--tone); }
 .category-card { position: relative; min-height: 134px; isolation: isolate; overflow: hidden; border-radius: 14px; padding: 20px; color: #182b21; text-decoration: none; display: flex; align-items: center; }
 .category-card img { position: absolute; right: 0; top: 0; height: 100%; width: 55%; object-fit: cover; z-index: -2; transition: transform .24s; mix-blend-mode: multiply; }
-.category-card::before { content: ''; position: absolute; inset: 0 21% 0 0; z-index: -1; background: linear-gradient(90deg, inherit, transparent); }
+.category-card::before { content: ''; position: absolute; inset: 0 21% 0 0; z-index: -1; background: linear-gradient(90deg, var(--tone) 55%, transparent); }
 .category-card > div { max-width: 68%; }
 .category-card h3 { font-size: clamp(1.12rem, 1.9vw, 1.56rem); }
 .category-card p { color: #2a4134; font-size: .92rem; margin-top: 7px; }
@@ -196,4 +196,15 @@ footer { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+@media (max-width: 345px) {
+  .shell { width: calc(100% - 24px); }
+  .hero h1 { font-size: clamp(2.12rem, 12vw, 2.8rem); }
+  .hero-copy { padding: 21px 16px; }
+  .header-layout nav { gap: 12px; }
+  .header-layout nav a { font-size: .86rem; }
+  .header-actions { gap: 5px; }
+  .brand { gap: 4px; font-size: 1.15rem; }
+  .brand img { width: 28px; height: 28px; }
 }
