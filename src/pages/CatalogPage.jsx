@@ -4,7 +4,7 @@ import ProductList from '../components/ProductList.jsx'
 import { DataStatus, Empty } from '../components/Status.jsx'
 import { selectProducts } from '../utils/shop.js'
 
-export default function CatalogPage({ request, cart, onAdd }) {
+export default function CatalogPage({ request, cart, onAdd, onPurchase }) {
   const [params, setParams] = useSearchParams()
   const filters = { query: params.get('q') ?? '', category: params.get('category') ?? '', sort: params.get('sort') ?? '' }
   const products = request.data ?? []
@@ -25,7 +25,7 @@ export default function CatalogPage({ request, cart, onAdd }) {
     {request.data && <>
       <CatalogControls filters={filters} categories={categories} change={change} />
       <p className="result-count" aria-live="polite">Найдено товаров: {visible.length}</p>
-      {visible.length ? <ProductList products={visible} cart={cart} onAdd={onAdd} /> :
+      {visible.length ? <ProductList products={visible} cart={cart} onAdd={onAdd} onPurchase={onPurchase} /> :
         <Empty title={products.length ? 'Ничего не найдено' : 'Каталог пока пуст'}
           action={products.length ? <button className="btn primary" type="button" onClick={() => setParams({})}>Сбросить фильтры</button> : <button className="btn primary" type="button" onClick={request.retry}>Обновить</button>}>
           {products.length ? 'Попробуй изменить поиск или категорию.' : 'Проверь наличие товаров позже.'}

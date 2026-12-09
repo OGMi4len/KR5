@@ -4,7 +4,7 @@ import { DataStatus, Empty } from '../components/Status.jsx'
 import Icon from '../components/Icon.jsx'
 import { cartSummary, MAX_QUANTITY, rub } from '../utils/shop.js'
 
-export default function CartPage({ request, cart, onQuantity }) {
+export default function CartPage({ request, cart, onQuantity, onCheckout }) {
   const { items, total, canCheckout } = cartSummary(request.data ?? [], cart)
   const missing = Object.keys(cart).filter(id => !items.some(item => item.id === id))
 
@@ -38,7 +38,7 @@ export default function CartPage({ request, cart, onQuantity }) {
         </div>
         <aside className="summary">
           <h2>Твой заказ</h2><div className="sum"><span>Итого</span><strong>{rub(total)}</strong></div>
-          {canCheckout ? <Link className="btn primary" to="/order?from=cart">Оформить заказ</Link> :
+          {canCheckout ? <button className="btn primary" type="button" onClick={onCheckout}>Оформить заказ</button> :
             <p>Удали недоступные товары, чтобы продолжить.</p>}
         </aside>
       </div>}

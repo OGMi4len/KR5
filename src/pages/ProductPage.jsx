@@ -6,7 +6,7 @@ import { DataStatus, Empty } from '../components/Status.jsx'
 import { useRequest } from '../utils/hooks.js'
 import { MAX_QUANTITY, rub } from '../utils/shop.js'
 
-export default function ProductPage({ cart, onAdd }) {
+export default function ProductPage({ cart, onAdd, onPurchase }) {
   const { productId } = useParams()
   const load = useCallback(signal => getProductById(productId, signal), [productId])
   const request = useRequest(load, productId)
@@ -23,9 +23,10 @@ export default function ProductPage({ cart, onAdd }) {
         <p>{product.description}</p><p className="feature">{product.feature}</p>
         <strong className="detail-price">{rub(product.price)}</strong>
         <div className="button-row">
-          <button type="button" className="btn primary" disabled={!product.available || cart[product.id] >= MAX_QUANTITY}
+          <button type="button" className="btn primary" disabled={!product.available}
+            onClick={() => onPurchase(product)}>Приобрести</button>
+          <button type="button" className="btn secondary" disabled={!product.available || cart[product.id] >= MAX_QUANTITY}
             onClick={() => onAdd(product)}>В корзину</button>
-          <Link className="btn secondary" to={{ pathname: '/order', search: `product=${product.id}` }}>Заявка о товаре</Link>
         </div>
       </div>
     </div>}

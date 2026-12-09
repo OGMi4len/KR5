@@ -8,7 +8,7 @@ export function ProductImage({ product, lazy = true }) {
   </div>
 }
 
-export default function ProductCard({ product, quantity, onAdd }) {
+export default function ProductCard({ product, quantity, onAdd, onPurchase }) {
   const full = quantity >= MAX_QUANTITY
   return <article className="product-card">
     <Link className="photo-link" to={`/catalog/${product.id}`} aria-label={`Подробнее: ${product.name}`}>
@@ -22,6 +22,8 @@ export default function ProductCard({ product, quantity, onAdd }) {
       <p>{product.summary}</p>
       <div className="card-bottom"><strong>{rub(product.price)}</strong>
         <Link className="details" to={`/catalog/${product.id}`}>Подробнее</Link>
+        <button className="btn primary purchase" type="button" disabled={!product.available}
+          aria-label={`Приобрести: ${product.name}`} onClick={() => onPurchase(product)}>Приобрести</button>
         <button className="icon-btn add" type="button" disabled={!product.available || full}
           aria-label={`В корзину: ${product.name}`} onClick={() => onAdd(product)}>
           <Icon name={full ? 'check' : 'plus'} size={20} />

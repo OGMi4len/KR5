@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 
 export function Brand() {
   return <Link className="brand" to="/" aria-label="Паркет, главная">
-    <img src="/ball.svg" alt="" width="34" height="34" /> <span>ПАРКЕТ</span>
+    <span>Паркет<span className="brand-dot">.</span></span>
   </Link>
 }
 
@@ -13,7 +13,9 @@ export default function Header({ count, dark, toggleTheme }) {
     <nav aria-label="Основная навигация">
       <NavLink end to="/">Главная</NavLink>
       <NavLink to="/catalog">Каталог</NavLink>
-      <NavLink to="/order">Оформление</NavLink>
+      <Link to="/#about">О магазине</Link>
+      <Link to="/#guide">Как выбрать</Link>
+      <Link to="#contacts">Контакты</Link>
     </nav>
     <div className="header-actions">
       <button type="button" className="icon-btn" onClick={toggleTheme}
