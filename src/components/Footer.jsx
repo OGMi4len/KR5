@@ -1,15 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Brand } from './Header.jsx'
+import StoreContacts from './StoreContacts.jsx'
 
-export default function Footer({ onInquiry }) {
-  return <footer className="site-footer" id="contacts">
+export default function Footer({ onInquiry, onToTop }) {
+  return <footer className="site-footer">
     <div className="shell footer-inner">
-      <div className="footer-top-row">
-        <button className="btn secondary to-top" type="button" onClick={() => {
-          document.querySelector('.site-header .brand')?.focus({ preventScroll: true })
-          window.scrollTo({ top: 0, behavior: 'instant' })
-        }}><img src="/ball.svg" alt="" width="24" height="24" /> Наверх</button>
-      </div>
       <div className="footer-columns">
         <div><Brand /><p>Баскетбольная экипировка для игр в зале и на улице.</p></div>
         <nav aria-label="Разделы в подвале">
@@ -18,12 +13,18 @@ export default function Footer({ onInquiry }) {
             <li><Link to="/#about">О магазине</Link></li><li><Link to="/#guide">Как выбрать</Link></li>
             <li><Link to="/cart">Корзина</Link></li></ul>
         </nav>
-        <div><h2>Связь с магазином</h2>
-          <p>Вопросы о наличии, размерах и комплектации можно оставить в форме.</p>
+        <section className="footer-contacts" id="contacts" tabIndex={-1} aria-labelledby="contacts-title">
+          <h2 id="contacts-title">Контакты</h2>
+          <StoreContacts />
           <button type="button" className="btn primary" onClick={onInquiry}>Оставить заявку</button>
-        </div>
+        </section>
       </div>
-      <p className="footer-line">© 2026 Паркет · Учебный проект по фронтенд-разработке</p>
+      <div className="footer-bottom">
+        <p className="footer-line">© 2026 Паркет · Учебный проект по фронтенд-разработке</p>
+        <button className="btn secondary to-top" type="button" onClick={onToTop}>
+          <img src="/ball.svg" alt="" width="24" height="24" /> Наверх
+        </button>
+      </div>
     </div>
   </footer>
 }

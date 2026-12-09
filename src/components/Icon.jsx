@@ -7,7 +7,10 @@ const paths = {
   minus: 'M5 12h14',
   close: 'm6 6 12 12M18 6 6 18',
   check: 'm5 12 4 4L19 6',
-  court: 'M3 5h18v14H3zM12 5v14M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM3 9h3v6H3m18-6h-3v6h3',
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Zm-5.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
+  phone: 'm6 3 3 5-2 2c1.6 3.1 3.9 5.4 7 7l2-2 5 3c0 2-1 3-3 3C10 21 3 14 3 6c0-2 1-3 3-3Z',
+  mail: 'M3 5h18v14H3zM4 7l8 6 8-6',
+  clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
 }
 
 export default function Icon({ name, size = 22 }) {

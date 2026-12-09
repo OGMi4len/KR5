@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { prefersReducedMotion } from './navigation.js'
 
 export default function useReveal() {
   const ref = useRef(null)
@@ -6,7 +7,7 @@ export default function useReveal() {
   useEffect(() => {
     const element = ref.current
     if (!element || !('IntersectionObserver' in window) ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        prefersReducedMotion()) return
 
     const { top } = element.getBoundingClientRect()
     if (top < window.innerHeight) return

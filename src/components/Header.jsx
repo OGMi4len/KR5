@@ -15,7 +15,7 @@ export default function Header({ count, dark, toggleTheme }) {
       <NavLink to="/catalog">Каталог</NavLink>
       <Link to="/#about">О магазине</Link>
       <Link to="/#guide">Как выбрать</Link>
-      <Link to="#contacts">Контакты</Link>
+      <NavLink to="/contacts">Контакты</NavLink>
     </nav>
     <div className="header-actions">
       <button type="button" className="icon-btn" onClick={toggleTheme}
