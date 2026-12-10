@@ -48,8 +48,8 @@ export default function HomePage({ request, cart, onAdd, onPurchase, onInquiry }
         </div>
       </div>
       <div className="hero-photo">
-        <img src="/photos/hero.jpg" alt="Баскетбольный мяч на площадке" fetchPriority="high" />
-        <div className="portrait-note"><img src="/ball.svg" alt="" width="34" height="34" />
+        <img src={`${import.meta.env.BASE_URL}photos/hero.jpg`} alt="Баскетбольный мяч на площадке" fetchPriority="high" />
+        <div className="portrait-note"><img src={`${import.meta.env.BASE_URL}ball.svg`} alt="" width="34" height="34" />
           <div><strong>На открытой площадке</strong><span>Фото: <a href="https://unsplash.com/photos/a-basketball-sitting-on-the-ground-in-front-of-a-basketball-hoop-LkstczTjOrE" target="_blank" rel="noreferrer">Aedrian Salazar</a></span></div>
         </div>
       </div>

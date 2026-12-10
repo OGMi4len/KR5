@@ -22,7 +22,7 @@ export default function Footer({ onInquiry, onToTop }) {
       <div className="footer-bottom">
         <p className="footer-line">© 2026 Паркет · Учебный проект по фронтенд-разработке</p>
         <button className="btn secondary to-top" type="button" onClick={onToTop}>
-          <img src="/ball.svg" alt="" width="24" height="24" /> Наверх
+          <img src={`${import.meta.env.BASE_URL}ball.svg`} alt="" width="24" height="24" /> Наверх
         </button>
       </div>
     </div>

@@ -5,7 +5,7 @@ import useReveal from '../utils/useReveal.js'
 
 export function ProductImage({ product, lazy = true }) {
   return <div className="product-photo">
-    <img src={`/photos/${product.image}.jpg`} alt={product.name} loading={lazy ? 'lazy' : 'eager'} />
+    <img src={`${import.meta.env.BASE_URL}photos/${product.image}.jpg`} alt={product.name} loading={lazy ? 'lazy' : 'eager'} />
   </div>
 }
 

@@ -91,7 +91,7 @@ export default function App() {
   const onPurchase = (product, quantity = 1) => openOrder({ mode: 'product', productId: product.id, quantity })
   const catalogProps = { request, cart, onAdd: addProduct, onPurchase }
   return <>
-    <a className="skip" href="#main">К содержанию</a>
+    <Link className="skip" to={{ pathname, search, hash: "#main" }}>К содержанию</Link>
     <Header count={count} dark={dark} toggleTheme={toggleTheme} />
     <main id="main" ref={main} tabIndex={-1}>
       <Routes>

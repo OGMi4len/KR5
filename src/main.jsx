@@ -1,9 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './styles.css'
 
+const Router = import.meta.env.MODE === 'pages' ? HashRouter : BrowserRouter
+
 createRoot(document.getElementById('root')).render(
-  <StrictMode><BrowserRouter basename={import.meta.env.BASE_URL}><App /></BrowserRouter></StrictMode>,
+  <StrictMode><Router><App /></Router></StrictMode>,
 )
